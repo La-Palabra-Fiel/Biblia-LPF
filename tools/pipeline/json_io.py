@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -21,6 +22,15 @@ def write_json_atomic(path: Path, payload: object) -> None:
             stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
+        # A concurrent Windows reader can briefly block the atomic replace.
+        for delay in (0.05, 0.10, 0.20, 0.40):
+            try:
+                os.replace(temporary_path, path)
+                return
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32):
+                    raise
+                time.sleep(delay)
         os.replace(temporary_path, path)
     finally:
         temporary_path.unlink(missing_ok=True)

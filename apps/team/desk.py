@@ -73,9 +73,10 @@ NT_SYNTAX_CANDIDATES = ROOT / "nt-syntax" / "candidates"
 NT_MACULA_MAPPING = ROOT / "source" / "greek" / "TR1894" / "macula-structure-mapping.json"
 NT_MACULA_MANIFEST = ROOT / "source" / "greek" / "TR1894" / "MACULA_GREEK_MANIFEST.json"
 NT_STRUCTURE_ADJUDICATIONS = ROOT / "source" / "greek" / "TR1894" / "MACULA_STRUCTURE_ADJUDICATIONS.json"
-# One paid chapter at a time is the safe default. Operators may deliberately
-# raise this, but the shared daily ceiling below still includes reservations.
-MAX_RUNNING = max(1, int(os.environ.get("LBF_TEAM_WORKERS", "1")))
+# Up to four paid chapters may be prepared concurrently. The shared daily
+# ceiling includes every active reservation, so parallelism cannot bypass the
+# spending guard.
+MAX_RUNNING = max(1, int(os.environ.get("LBF_TEAM_WORKERS", "4")))
 TEAM_DAILY_BUDGET_USD = max(0.0, float(os.environ.get("LBF_TEAM_DAILY_BUDGET_USD", "50.00")))
 TEAM_BUDGET_TIMEZONE_NAME = os.environ.get("LBF_TEAM_TIMEZONE", "America/Toronto")
 try:

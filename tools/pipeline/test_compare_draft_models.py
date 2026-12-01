@@ -1,4 +1,4 @@
-"""No-cost tests for the GPT-5.6/GPT-6.1 draft evaluation harness."""
+"""No-cost tests for the GPT-6.1/GPT-6.2 draft evaluation harness."""
 
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ class DraftModelComparisonTests(unittest.TestCase):
     def test_cost_ceiling_covers_twenty_four_calls(self) -> None:
         cost = self.manifest["cost"]
         self.assertEqual(sum(row["calls"] for row in cost["byModel"].values()), 24)
+        self.assertEqual(set(cost["byModel"]), {"gpt-6.1-sol", "gpt-6.2-sol"})
         self.assertGreater(cost["maximumUsd"], cost["likelyUsd"])
 
     def test_post_run_verification_allows_only_prompt_drift(self) -> None:

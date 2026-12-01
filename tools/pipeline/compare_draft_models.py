@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blind GPT-5.6 Sol vs GPT-6.1 Sol evaluation for the LBF draft stage.
+"""Blind GPT-6.1 Sol vs GPT-6.2 Sol evaluation for the LBF draft stage.
 
 This is an evaluation tool, not a translation path. It never writes canonical
 data or pipeline candidates. Outputs live under /tmp by default.
@@ -33,12 +33,12 @@ from source_packet import validate_packet  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PIPELINE = ROOT / "pipeline" / "ot" / "exodo"
-DEFAULT_OUT = Path("/tmp/lbf-model-eval/exodo-gpt56-vs-gpt61")
-MODELS = ("gpt-5.6-sol", "gpt-6.1-sol")
+DEFAULT_OUT = Path("/tmp/lbf-model-eval/exodo-gpt61-vs-gpt62")
+MODELS = ("gpt-6.1-sol", "gpt-6.2-sol")
 REASONING = "low"
 RATES = {
-    "gpt-5.6-sol": {"input": 4.00, "cached": 0.40, "output": 20.00},
     "gpt-6.1-sol": {"input": 2.00, "cached": 0.10, "output": 10.00},
+    "gpt-6.2-sol": {"input": 2.00, "cached": 0.10, "output": 10.00},
 }
 
 # Four unchanged approvals, four Spanish corrections, four alignment-only
@@ -202,7 +202,7 @@ def build_manifest() -> dict:
     system = load_system()
     items = [sample_item(ch, vs, category, system) for ch, vs, category in SAMPLE]
     manifest = {
-        "schema": "lbf-draft-model-eval-v1", "purpose": "Blind GPT-5.6 Sol vs GPT-6.1 Sol comparison",
+        "schema": "lbf-draft-model-eval-v1", "purpose": "Blind GPT-6.1 Sol vs GPT-6.2 Sol comparison",
         "noncanonical": True, "writesCanonicalData": False, "book": "exodo", "models": list(MODELS),
         "reasoningEffort": REASONING, "draftPromptSha256": hashlib.sha256(system.encode()).hexdigest(),
         "sample": items, "cost": cost_projection(items),

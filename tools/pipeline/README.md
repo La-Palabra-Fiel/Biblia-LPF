@@ -2,7 +2,7 @@
 
 ## Blind model comparison
 
-`compare_draft_models.py` compares GPT-5.6 Sol and GPT-6.1 Sol on twelve
+`compare_draft_models.py` compares GPT-6.1 Sol and GPT-6.2 Sol on twelve
 approved Exodus verses without exposing the approved answer to either model.
 It is noncanonical, writes only under `/tmp`, and never changes translation,
 alignment, status, or Team Desk candidates.

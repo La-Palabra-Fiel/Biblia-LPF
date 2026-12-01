@@ -45,7 +45,7 @@ Operator controls:
 | `LBF_TEAM_TIMEZONE` | `America/Toronto` | Calendar day used by the daily ceiling |
 
 The Team Desk model and reasoning level are workflow policy, not operator
-settings. The current app uses GPT-6.1 Sol at low reasoning. Every paid action
+settings. The current app uses GPT-6.2 Sol at low reasoning. Every paid action
 shows a fresh maximum-cost estimate and requires explicit confirmation. The
 OpenAI project budget remains the final account-wide limit.
 

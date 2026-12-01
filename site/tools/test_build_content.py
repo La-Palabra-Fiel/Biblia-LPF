@@ -152,6 +152,14 @@ class RenderTextoVersiculoTests(unittest.TestCase):
         self.assertIn("data-huella=\"{{ .translationSha256 }}\"", template)
         self.assertNotIn("signed_name", javascript)
 
+    def test_progress_distinguishes_translation_from_team_desk_preparation(self) -> None:
+        template = (
+            Path(__file__).resolve().parents[1] / "layouts" / "_default" / "progreso.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn(".totales.capitulosTraducidos", template)
+        self.assertIn("Capítulos traducidos", template)
+        self.assertIn("Preparados en Team Desk", template)
+
 
 if __name__ == "__main__":
     unittest.main()

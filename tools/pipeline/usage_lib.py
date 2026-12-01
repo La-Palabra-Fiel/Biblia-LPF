@@ -18,6 +18,7 @@ MODEL_RATES = {
     "gpt-5.6": {"input": 4.00, "cached": 0.40, "output": 20.00},
     "gpt-5.6-sol": {"input": 4.00, "cached": 0.40, "output": 20.00},
     "gpt-6.1-sol": {"input": 2.00, "cached": 0.10, "output": 10.00},
+    "gpt-6.2-sol": {"input": 2.00, "cached": 0.10, "output": 10.00},
 }
 
 BIBLE_VERSES = 31_098

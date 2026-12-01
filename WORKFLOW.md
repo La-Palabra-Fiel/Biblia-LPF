@@ -471,7 +471,7 @@ no obliga a volver a recorrer el versículo.
 
 ### Camino GPT autorizado
 
-Cuando el usuario autoriza explícitamente el camino pagado, GPT-6.1 Sol redacta
+Cuando el usuario autoriza explícitamente el camino pagado, GPT-6.2 Sol redacta
 un versículo a la vez desde el paquete canónico. Devuelve solamente el español,
 las unidades con `sourceTokenIds`, incertidumbres y conceptos añadidos (que
 debe dejar vacíos). El lint local comprueba reglas mecánicas. Para contener el
@@ -480,11 +480,11 @@ candidato con el mismo paquete, sin reescribir, solamente cuando el candidato
 declara incertidumbre, falla una regla local o la persona solicita la auditoría.
 
 La mesa de equipo fija `reasoning.effort=low` para la redacción de cribado y
-limita la salida total a 4.000 tokens por versículo. GPT-6.1 Sol queda fijado
-para las llamadas nuevas hasta una revisión humana que comenzará el 30 de
-noviembre de 2026; esa fecha no activa ningún cambio automático. Los candidatos
-históricos de `gpt-5.6-sol` creados con `low` o `medium` siguen siendo válidos y
-se reutilizan; el cambio de modelo o costo nunca obliga a comprarlos otra vez.
+limita la salida total a 4.000 tokens por versículo. Después de la comparación
+ciega y la revisión humana del 1 de diciembre de 2026, GPT-6.2 Sol queda fijado
+para las llamadas nuevas. Los candidatos históricos de `gpt-5.6-sol` y
+`gpt-6.1-sol` creados con `low` o `medium` siguen siendo válidos y se reutilizan;
+el cambio de modelo o costo nunca obliga a comprarlos otra vez.
 La auditoría independiente
 de fidelidad es una escalada pagada de un solo versículo, nunca una fase
 automática del capítulo. Cada artefacto registra su esfuerzo. La comprobación mecánica del español es

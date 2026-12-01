@@ -444,7 +444,8 @@ def main() -> None:
     for slug, titulo, caps in CANON_AT:
         l = publicados.get(slug)
         canon.append({"slug": slug, "titulo": titulo, "testamento": "at",
-                      "capitulos": l.n_capitulos if l else caps,
+                      "capitulos": caps,
+                      "capitulosTraducidos": l.n_capitulos if l else 0,
                       "versiculos": l.n_versiculos if l else 0,
                       "publicado": bool(l),
                       "estadoLibro": l.estado_libro if l else "unavailable",
@@ -459,7 +460,8 @@ def main() -> None:
     for slug, titulo, caps in CANON_NT:
         l = publicados.get(slug)
         canon.append({"slug": slug, "titulo": titulo, "testamento": "nt",
-                      "capitulos": l.n_capitulos if l else caps,
+                      "capitulos": caps,
+                      "capitulosTraducidos": l.n_capitulos if l else 0,
                       "versiculos": l.n_versiculos if l else 0,
                       "publicado": bool(l),
                       "estadoLibro": l.estado_libro if l else "unavailable",
@@ -474,10 +476,12 @@ def main() -> None:
 
     n_at = sum(1 for l in libros if l.testamento == "at")
     n_nt = sum(1 for l in libros if l.testamento == "nt")
+    total_capitulos_canon = sum(caps for _, _, caps in CANON_AT + CANON_NT)
     datos_libros = {
         "totales": {
             "libros": len(libros),
-            "capitulos": sum(l.n_capitulos for l in libros),
+            "capitulos": total_capitulos_canon,
+            "capitulosTraducidos": sum(l.n_capitulos for l in libros),
             "versiculos": sum(l.n_versiculos for l in libros),
             "porcentajeAT": round(n_at / len(CANON_AT) * 100),
             "porcentajeNT": round(n_nt / len(CANON_NT) * 100),
@@ -496,6 +500,7 @@ def main() -> None:
                 "titulo": l.titulo,
                 "testamento": l.testamento,
                 "capitulos": l.n_capitulos,
+                "capitulosTraducidos": l.n_capitulos,
                 "versiculos": l.n_versiculos,
                 "estadoLibro": l.estado_libro,
                 "capitulosPreparados": l.capitulos_preparados,

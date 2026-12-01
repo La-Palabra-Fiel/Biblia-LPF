@@ -7,7 +7,8 @@
 
   {{ with $d }}
   <ul class="cifras">
-    <li class="cifra"><b>{{ .totales.capitulosPreparados }} / {{ .totales.capitulos }}</b><span>Capítulos preparados</span></li>
+    <li class="cifra"><b>{{ .totales.capitulosTraducidos }} / {{ .totales.capitulos }}</b><span>Capítulos traducidos</span></li>
+    <li class="cifra"><b>{{ .totales.capitulosPreparados }} / {{ .totales.capitulos }}</b><span>Preparados en Team Desk</span></li>
     <li class="cifra"><b>{{ .totales.capitulosAprobados }} / {{ .totales.capitulos }}</b><span>Capítulos aprobados</span></li>
     <li class="cifra"><b><span data-revisores-total>{{ .totales.revisoresPares }}</span> / <span data-revisores-meta>{{ .totales.metaRevisoresPares }}</span></b><span>Revisiones de pares</span></li>
   </ul>
@@ -15,7 +16,7 @@
   <h2>Progreso por libro</h2>
 
   <div class="aviso">
-    <p><strong>Preparado</strong> significa que Team Desk terminó la preparación completa del capítulo; puede conservar versículos en HOLD para revisión humana. <strong>Aprobado</strong> significa que una persona confirmó el texto y el alineamiento del capítulo. <strong>Revisores pares</strong> cuenta firmas anónimas ligadas a la versión española exacta, con una meta de diez por libro. Ninguna de estas cifras marca automáticamente un libro como terminado.</p>
+    <p><strong>Traducido</strong> significa que el capítulo ya tiene texto español en el repositorio. <strong>Preparado en Team Desk</strong> significa que Team Desk terminó la preparación completa del capítulo; puede conservar versículos en HOLD para revisión humana. <strong>Aprobado</strong> significa que una persona confirmó el texto y el alineamiento del capítulo. <strong>Revisores pares</strong> cuenta firmas anónimas ligadas a la versión española exacta, con una meta de diez por libro. Ninguna de estas cifras marca automáticamente un libro como terminado.</p>
     <p class="estado-progreso-pares" data-progreso-pares-estado aria-live="polite">Actualizando las firmas recibidas…</p>
   </div>
 
@@ -33,8 +34,13 @@
         <span class="estado-progreso-libro">{{ if not .publicado }}Sin texto{{ else if eq .estadoLibro "approved" }}LPF{{ else }}En curso{{ end }}</span>
       </header>
       <dl>
+        <div class="metrica-progreso traducida">
+          <dt>Capítulos traducidos</dt>
+          <dd><b>{{ .capitulosTraducidos }}</b> / {{ .capitulos }}</dd>
+          <progress value="{{ .capitulosTraducidos }}" max="{{ .capitulos }}" aria-label="{{ .titulo }}: {{ .capitulosTraducidos }} de {{ .capitulos }} capítulos traducidos"></progress>
+        </div>
         <div class="metrica-progreso preparada">
-          <dt>Capítulos preparados</dt>
+          <dt>Preparados en Team Desk</dt>
           <dd><b>{{ .capitulosPreparados }}</b> / {{ .capitulos }}</dd>
           <progress value="{{ .capitulosPreparados }}" max="{{ .capitulos }}" aria-label="{{ .titulo }}: {{ .capitulosPreparados }} de {{ .capitulos }} capítulos preparados"></progress>
           {{ if .publicado }}

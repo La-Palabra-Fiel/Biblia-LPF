@@ -23,13 +23,13 @@ PROMPT_PATH = Path(__file__).resolve().parent / "draft_prompt.md"
 DRAFT_SCHEMA = "lbf-gpt-draft-v1"
 # The named-human Team Desk path has one shared model contract. Keep it here
 # so the UI and the subprocess making the paid request cannot drift apart.
-TEAM_DRAFT_MODEL = "gpt-6.1-sol"
+TEAM_DRAFT_MODEL = "gpt-6.2-sol"
 TEAM_DRAFT_REASONING = "low"
 # Existing paid candidates remain valid review seeds. The model switch must
 # never repurchase work merely to replace the producer label.
-COMPATIBLE_TEAM_DRAFT_MODELS = {"gpt-5.6-sol", TEAM_DRAFT_MODEL}
-# Human review date only. Nothing changes automatically on this date.
-TEAM_DRAFT_MODEL_REVIEW_ON = "2026-11-30"
+COMPATIBLE_TEAM_DRAFT_MODELS = {"gpt-5.6-sol", "gpt-6.1-sol", TEAM_DRAFT_MODEL}
+# Records the named-human model review; it never triggers an automatic change.
+TEAM_DRAFT_MODEL_REVIEWED_ON = "2026-12-01"
 # The budget includes reasoning as well as the Spanish and full alignment JSON.
 # Team Desk now uses low reasoning for the screening draft; 4,000 tokens leaves
 # room for the complete JSON while placing a firm per-verse cost ceiling.

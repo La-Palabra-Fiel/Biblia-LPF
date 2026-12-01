@@ -81,7 +81,7 @@ Without `OPENAI_API_KEY`, these commands preserve request JSON for the
 authorized GPT task. They never write translation Markdown, alignment, or
 `STATUS.md`.
 
-The user has authorized a GPT-6.1 Sol path. Its governing chapter workflow is
+The user has authorized a GPT-6.2 Sol path. Its governing chapter workflow is
 documented in `WORKFLOW.md`. The Cursor command later in this file is the
 retained legacy implementation and must not be represented as the GPT path.
 
@@ -100,7 +100,7 @@ ban on **que viva**. Psalm 119:17 has first-person cohortatives and allows
 results with current rules without rewriting historical artifacts or clearing
 independent fidelity-audit findings.
 
-New Team Desk screening drafts use GPT-6.1 Sol at low reasoning with a
+New Team Desk screening drafts use GPT-6.2 Sol at low reasoning with a
 4,000-token completion ceiling and one best-ranked corpus parallel per token.
 For NT prompts, repeated TBESG rows are grouped: every evidence ID and distinct
 gloss remains visible to the model, while a repeated full dictionary article
@@ -118,9 +118,9 @@ budget of `0` disables the ceiling. Separate computers cannot share an
 in-memory reservation, so the OpenAI project must also retain its provider-side
 budget as the final account-wide limit.
 
-The model choice is scheduled for human review beginning 2026-11-30; the date
-does not change it automatically. Existing compatible GPT-5.6 Sol candidates
-at low or medium reasoning are reused without another paid call. The displayed
+The model choice was reviewed by a human on 2026-12-01 after a blind comparison.
+Existing compatible GPT-5.6 Sol and GPT-6.1 Sol candidates at low or medium
+reasoning are reused without another paid call. The displayed
 maximum is sent back with the confirmation; if the estimate changes, the
 server refuses to start and asks for a new confirmation.
 

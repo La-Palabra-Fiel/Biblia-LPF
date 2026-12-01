@@ -29,7 +29,7 @@ sys.path.insert(0, str(PIPELINE))
 sys.path.insert(0, str(ROOT / "tools"))
 import env_load  # noqa: E402,F401
 from publication_progress import demote_chapter_alignment, promote_chapter_alignment, record_prepared_chapter  # noqa: E402
-from draft_lib import COMPATIBLE_TEAM_DRAFT_MODELS, TEAM_DRAFT_MODEL, TEAM_DRAFT_MODEL_REVIEW_ON, TEAM_DRAFT_REASONING  # noqa: E402
+from draft_lib import COMPATIBLE_TEAM_DRAFT_MODELS, TEAM_DRAFT_MODEL, TEAM_DRAFT_MODEL_REVIEWED_ON, TEAM_DRAFT_REASONING  # noqa: E402
 from usage_lib import call_cost, rates_for  # noqa: E402
 from json_io import write_json_atomic  # noqa: E402
 
@@ -37,7 +37,7 @@ from json_io import write_json_atomic  # noqa: E402
 # policy change, not an operator preference.
 TEAM_MODEL = TEAM_DRAFT_MODEL
 TEAM_REASONING = TEAM_DRAFT_REASONING
-TEAM_MODEL_REVIEW_ON = TEAM_DRAFT_MODEL_REVIEW_ON
+TEAM_MODEL_REVIEWED_ON = TEAM_DRAFT_MODEL_REVIEWED_ON
 TEAM_RATES = rates_for({"provider": "openai", "model": TEAM_MODEL})
 COMPATIBLE_DRAFT_REASONING = {"low", "medium"}
 SPANISH_GATE_MODEL = "deterministic-local"
@@ -2031,7 +2031,7 @@ def nt_syntax_view(slug: str, chapter) -> dict:
 
 
 def board() -> dict:
-    return {"model": model_name(), "modelReviewOn": TEAM_MODEL_REVIEW_ON, "reasoningEffort": reasoning_effort(), "draftSpecVersion": DRAFT_SPEC_VERSION, "reviewSpecVersion": REVIEW_SPEC_VERSION, "sourcePolicy": "lbf-source-policy-v4", "textualBasis": "OSHB/WLC + TR1894", "maxRunning": MAX_RUNNING, "running": sum(_alive(k) for k in _threads), "people": sorted(load_people()), "books": [{"slug": b.slug, "label": b.label, "chapters": chapter_count(b.slug)} for b in (*OT, *NT) if chapter_count(b.slug)], "claims": load_claims(), "ntBlocked": False, "ntReadiness": "whole-nt-structure-first"}
+    return {"model": model_name(), "modelReviewedOn": TEAM_MODEL_REVIEWED_ON, "reasoningEffort": reasoning_effort(), "draftSpecVersion": DRAFT_SPEC_VERSION, "reviewSpecVersion": REVIEW_SPEC_VERSION, "sourcePolicy": "lbf-source-policy-v4", "textualBasis": "OSHB/WLC + TR1894", "maxRunning": MAX_RUNNING, "running": sum(_alive(k) for k in _threads), "people": sorted(load_people()), "books": [{"slug": b.slug, "label": b.label, "chapters": chapter_count(b.slug)} for b in (*OT, *NT) if chapter_count(b.slug)], "claims": load_claims(), "ntBlocked": False, "ntReadiness": "whole-nt-structure-first"}
 
 
 def warm_totals() -> None:

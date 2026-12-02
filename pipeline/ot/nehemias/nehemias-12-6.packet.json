@@ -1,5 +1,8 @@
 {
   "schema": "lbf-source-packet-v1",
+  "sourcePolicy": "lbf-source-policy-v4",
+  "evidencePolicy": "canonical-ot-evidence-bundle-v1",
+  "evidenceStatus": "READY_FOR_MODEL",
   "book": "nehemias",
   "label": "Nehemías",
   "testament": "ot",
@@ -9,50 +12,475 @@
   "verse": 6,
   "oshbOsis": "Neh.12.6",
   "allowedSources": [
-    "OSHB/WLC",
-    "paleo-hebrew",
-    "AHRC-nonbinding"
+    "OSHB/WLC-surface",
+    "OSHB-lemma-morph",
+    "Strongs-id-only",
+    "OpenScriptures-HebrewLexicon@21c9add13bc727d3a951361778e97e3ff7afd1ce",
+    "MACULA-Hebrew-structure-only@47db250bd55d0d8577f2a94fba114ef16c35b23c",
+    "OSHB/WLC-corpus-usage"
   ],
   "forbiddenSources": [
     "memory",
     "theology",
     "RV1909",
     "BLE-gloss",
-    "other-versions"
+    "other-versions",
+    "unapproved-lexicons",
+    "web-or-retrieval",
+    "macula",
+    "AHRC/AHLB"
   ],
   "tokens": [
     {
       "sourceTokenId": "h16012006001",
       "oshbId": "16r7k",
+      "oshbRef": "Neh.12.6!1",
       "position": 1,
       "surface": "שְׁמַֽעְיָ֥ה",
       "paleo": "𐤔𐤌𐤏𐤉𐤄",
       "lemma": "8098",
       "strongs": "H8098",
       "morph": "HNp",
-      "morphExpanded": "Hebrew; noun proper"
+      "morphExpanded": "Hebrew; noun proper",
+      "lexicalEvidenceId": "nav",
+      "corpusEvidenceId": "8098"
     },
     {
       "sourceTokenId": "h16012006002",
       "oshbId": "163kE",
+      "oshbRef": "Neh.12.6!2",
       "position": 2,
       "surface": "וְיוֹיָרִ֖יב",
       "paleo": "𐤅𐤉𐤅𐤉𐤓𐤉𐤁",
       "lemma": "c/3114",
       "strongs": "H3114",
       "morph": "HC/Np",
-      "morphExpanded": "Hebrew; conjunction; noun proper"
+      "morphExpanded": "Hebrew; conjunction; noun proper",
+      "lexicalEvidenceId": "exp",
+      "corpusEvidenceId": "3114"
     },
     {
       "sourceTokenId": "h16012006003",
       "oshbId": "16UUW",
+      "oshbRef": "Neh.12.6!3",
       "position": 3,
       "surface": "יְדַֽעְיָֽה",
       "paleo": "𐤉𐤃𐤏𐤉𐤄",
       "lemma": "3048",
       "strongs": "H3048",
       "morph": "HNp",
-      "morphExpanded": "Hebrew; noun proper"
+      "morphExpanded": "Hebrew; noun proper",
+      "lexicalEvidenceId": "eva",
+      "corpusEvidenceId": "3048"
     }
-  ]
+  ],
+  "lexicalEvidence": [
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "8098",
+      "lexicalIndexId": "nav",
+      "headword": "שְׁמַעְיָ֫הוּ",
+      "transliteration": "šĕmaʿyāhû",
+      "partOfSpeech": "Np",
+      "indexDefinition": "Shemaiah",
+      "bdbEntryId": "v.ed.as",
+      "possibleSenses": [],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "3114",
+      "lexicalIndexId": "exp",
+      "headword": "יוֹיָרִיב",
+      "transliteration": "yôyārîb",
+      "partOfSpeech": "Np",
+      "indexDefinition": "Joiarib",
+      "bdbEntryId": "e.az.ao",
+      "possibleSenses": [
+        "pleadeth",
+        "contendeth"
+      ],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "3048",
+      "lexicalIndexId": "eva",
+      "headword": "יְדַעְיָה",
+      "transliteration": "yĕdaʿyâ",
+      "partOfSpeech": "Np",
+      "indexDefinition": "Jedaiah",
+      "bdbEntryId": "j.au.af",
+      "possibleSenses": [],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    }
+  ],
+  "syntax": {
+    "source": "MACULA-Hebrew-structure-only",
+    "sourceCommit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+    "license": "CC BY 4.0",
+    "attribution": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/",
+    "mapping": {
+      "matched": 3,
+      "total": 3,
+      "status": "exact"
+    },
+    "nodes": [
+      {
+        "nodeId": "m160120001",
+        "class": "cl",
+        "rule": "P2CL",
+        "head": "true",
+        "sourceTokenIds": [
+          "h16012006001",
+          "h16012006002",
+          "h16012006003"
+        ]
+      },
+      {
+        "nodeId": "m160120002",
+        "class": "np",
+        "rule": "NPaNPNP",
+        "role": "p",
+        "head": "true",
+        "sourceTokenIds": [
+          "h16012006001",
+          "h16012006002",
+          "h16012006003"
+        ]
+      }
+    ],
+    "tokenRoles": {}
+  },
+  "originalLanguageContext": [
+    {
+      "reference": "Nehemías 12:5",
+      "oshbOsis": "Neh.12.5",
+      "relation": "previous",
+      "tokens": [
+        {
+          "oshbId": "16beE",
+          "oshbRef": "Neh.12.5!1",
+          "surface": "מִיָּמִ֥ין",
+          "lemma": "4326",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "16DvH",
+          "oshbRef": "Neh.12.5!2",
+          "surface": "מַֽעַדְיָ֖ה",
+          "lemma": "4573",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "166BE",
+          "oshbRef": "Neh.12.5!3",
+          "surface": "בִּלְגָּֽה",
+          "lemma": "1083",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "reference": "Nehemías 12:6",
+      "oshbOsis": "Neh.12.6",
+      "relation": "current",
+      "tokens": [
+        {
+          "oshbId": "16r7k",
+          "oshbRef": "Neh.12.6!1",
+          "surface": "שְׁמַֽעְיָ֥ה",
+          "lemma": "8098",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "163kE",
+          "oshbRef": "Neh.12.6!2",
+          "surface": "וְיוֹיָרִ֖יב",
+          "lemma": "c/3114",
+          "morph": "HC/Np"
+        },
+        {
+          "oshbId": "16UUW",
+          "oshbRef": "Neh.12.6!3",
+          "surface": "יְדַֽעְיָֽה",
+          "lemma": "3048",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "reference": "Nehemías 12:7",
+      "oshbOsis": "Neh.12.7",
+      "relation": "next",
+      "tokens": [
+        {
+          "oshbId": "16Jqs",
+          "oshbRef": "Neh.12.7!1",
+          "surface": "סַלּ֣וּ",
+          "lemma": "5543 b",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "1687K",
+          "oshbRef": "Neh.12.7!2",
+          "surface": "עָמ֔וֹק",
+          "lemma": "5987",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "16gvN",
+          "oshbRef": "Neh.12.7!3",
+          "surface": "חִלְקִיָּ֖ה",
+          "lemma": "2518",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "16Cye",
+          "oshbRef": "Neh.12.7!4",
+          "surface": "יְדַֽעְיָ֑ה",
+          "lemma": "3048",
+          "morph": "HNp"
+        },
+        {
+          "oshbId": "16tsb",
+          "oshbRef": "Neh.12.7!5",
+          "surface": "אֵ֣לֶּה",
+          "lemma": "428",
+          "morph": "HPdxcp"
+        },
+        {
+          "oshbId": "16RaB",
+          "oshbRef": "Neh.12.7!6",
+          "surface": "רָאשֵׁ֧י",
+          "lemma": "7218 a",
+          "morph": "HNcmpc"
+        },
+        {
+          "oshbId": "162a9",
+          "oshbRef": "Neh.12.7!7",
+          "surface": "הַכֹּהֲנִ֛ים",
+          "lemma": "d/3548",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "oshbId": "16ob2",
+          "oshbRef": "Neh.12.7!8",
+          "surface": "וַאֲחֵיהֶ֖ם",
+          "lemma": "c/251",
+          "morph": "HC/Ncmpc/Sp3mp"
+        },
+        {
+          "oshbId": "16jU7",
+          "oshbRef": "Neh.12.7!9",
+          "surface": "בִּימֵ֥י",
+          "lemma": "b/3117",
+          "morph": "HR/Ncmpc"
+        },
+        {
+          "oshbId": "16w2C",
+          "oshbRef": "Neh.12.7!10",
+          "surface": "יֵשֽׁוּעַ",
+          "lemma": "3442",
+          "morph": "HNp"
+        }
+      ]
+    }
+  ],
+  "corpusEvidence": [
+    {
+      "corpusEvidenceId": "8098",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "8098",
+      "totalOccurrences": 41,
+      "exactMorphOccurrences": 31,
+      "samples": [
+        {
+          "reference": "1Kgs.12.22",
+          "surface": "שְׁמַעְיָ֥ה",
+          "lemma": "8098",
+          "morph": "HNp",
+          "syntaxRoles": [],
+          "clauseRule": "V-S-PP-PP",
+          "oshbId": "11DX6",
+          "originalContext": [
+            "הָֽאֱלֹהִ֔ים",
+            "אֶל",
+            "שְׁמַעְיָ֥ה",
+            "אִישׁ",
+            "הָאֱלֹהִ֖ים"
+          ]
+        },
+        {
+          "reference": "2Chr.17.8",
+          "surface": "שְֽׁמַֽעְיָ֡הוּ",
+          "lemma": "8098",
+          "morph": "HNp",
+          "syntaxRoles": [],
+          "clauseRule": "P-S",
+          "oshbId": "14aca",
+          "originalContext": [
+            "וְעִמָּהֶ֣ם",
+            "הַלְוִיִּ֗ם",
+            "שְֽׁמַֽעְיָ֡הוּ",
+            "וּנְתַנְיָ֡הוּ",
+            "וּזְבַדְיָ֡הוּ"
+          ]
+        },
+        {
+          "reference": "Jer.36.12",
+          "surface": "שְׁ֠מַעְיָהוּ",
+          "lemma": "8098",
+          "morph": "HNp",
+          "syntaxRoles": [],
+          "clauseRule": "ClCl2",
+          "oshbId": "24y1E",
+          "originalContext": [
+            "וּדְלָיָ֣הוּ",
+            "בֶן",
+            "שְׁ֠מַעְיָהוּ",
+            "וְאֶלְנָתָ֨ן",
+            "בֶּן"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HNp"
+      ]
+    },
+    {
+      "corpusEvidenceId": "3114",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "3114",
+      "totalOccurrences": 5,
+      "exactMorphOccurrences": 1,
+      "samples": [
+        {
+          "reference": "Neh.12.6",
+          "surface": "וְיוֹיָרִ֖יב",
+          "lemma": "c/3114",
+          "morph": "HC/Np",
+          "syntaxRoles": [],
+          "clauseRule": "P2CL",
+          "oshbId": "163kE",
+          "originalContext": [
+            "שְׁמַֽעְיָ֥ה",
+            "וְיוֹיָרִ֖יב",
+            "יְדַֽעְיָֽה"
+          ]
+        },
+        {
+          "reference": "Ezra.8.16",
+          "surface": "וּלְיוֹיָרִ֥יב",
+          "lemma": "c/l/3114",
+          "morph": "HC/R/Np",
+          "syntaxRoles": [],
+          "clauseRule": "V-PP",
+          "oshbId": "15V3N",
+          "originalContext": [
+            "וְלִמְשֻׁלָּ֖ם",
+            "רָאשִׁ֑ים",
+            "וּלְיוֹיָרִ֥יב",
+            "וּלְאֶלְנָתָ֖ן",
+            "מְבִינִֽים"
+          ]
+        },
+        {
+          "reference": "Neh.12.19",
+          "surface": "וּלְיוֹיָרִ֣יב",
+          "lemma": "c/l/3114",
+          "morph": "HC/R/Np",
+          "syntaxRoles": [],
+          "clauseRule": "O2CL",
+          "oshbId": "16aRN",
+          "originalContext": [
+            "וּלְיוֹיָרִ֣יב",
+            "מַתְּנַ֔י",
+            "לִֽידַֽעְיָ֖ה"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HC/Np"
+      ]
+    },
+    {
+      "corpusEvidenceId": "3048",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "3048",
+      "totalOccurrences": 11,
+      "exactMorphOccurrences": 7,
+      "samples": [
+        {
+          "reference": "1Chr.9.10",
+          "surface": "יְדַֽעְיָ֥ה",
+          "lemma": "3048",
+          "morph": "HNp",
+          "syntaxRoles": [],
+          "clauseRule": "P-S",
+          "oshbId": "13sPA",
+          "originalContext": [
+            "וּמִן",
+            "הַֽכֹּהֲנִ֑ים",
+            "יְדַֽעְיָ֥ה",
+            "וִיהוֹיָרִ֖יב",
+            "וְיָכִֽין"
+          ]
+        },
+        {
+          "reference": "Neh.11.10",
+          "surface": "יְדַֽעְיָ֥ה",
+          "lemma": "3048",
+          "morph": "HNp",
+          "syntaxRoles": [],
+          "clauseRule": "P-S",
+          "oshbId": "168Ea",
+          "originalContext": [
+            "מִן",
+            "הַֽכֹּהֲנִ֑ים",
+            "יְדַֽעְיָ֥ה",
+            "בֶן",
+            "יוֹיָרִ֖יב"
+          ]
+        },
+        {
+          "reference": "Zech.6.10",
+          "surface": "יְדַֽעְיָ֑ה",
+          "lemma": "3048",
+          "morph": "HNp",
+          "syntaxRoles": [],
+          "clauseRule": "ClCl",
+          "oshbId": "38XRb",
+          "originalContext": [
+            "טוֹבִיָּ֖ה",
+            "וּמֵאֵ֣ת",
+            "יְדַֽעְיָ֑ה",
+            "וּבָאתָ֤",
+            "אַתָּה֙"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HNp"
+      ]
+    }
+  ],
+  "editorialLexicalPolicyVersion": "2026-11-13",
+  "editorialLexicalPolicy": [],
+  "editorialLexicalPolicyReview": []
 }

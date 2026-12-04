@@ -1,0 +1,28 @@
+{{- $d := site.Data.libros -}}
+{{- $url := .Permalink -}}
+{{- $feed := .OutputFormats.Get "rss" -}}
+{{- $feedURL := cond (ne $feed nil) $feed.Permalink $url -}}
+{{- $buildDate := now.Format "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ printf "%s · %s" .Title site.Title }}</title>
+    <link>{{ $url }}</link>
+    <description>{{ .Description }}</description>
+    <language>es</language>
+    <lastBuildDate>{{ $buildDate }}</lastBuildDate>
+    <atom:link href="{{ $feedURL }}" rel="self" type="application/rss+xml" />
+    {{- with $d }}
+    {{- $totales := .totales }}
+    {{- $snapshot := .canon | jsonify | sha256 }}
+    {{- $summary := printf "%.0f de %.0f capítulos traducidos; %.0f preparados en Team Desk; %.0f aprobados; %.0f de %.0f revisiones de pares recibidas." $totales.capitulosTraducidos $totales.capitulos $totales.capitulosPreparados $totales.capitulosAprobados $totales.revisoresPares $totales.metaRevisoresPares }}
+    <item>
+      <title>Resumen de progreso: {{ $totales.capitulosAprobados }} capítulos aprobados</title>
+      <link>{{ $url }}</link>
+      <guid isPermaLink="false">{{ $url }}#{{ $snapshot }}</guid>
+      <pubDate>{{ $buildDate }}</pubDate>
+      <description>{{ $summary }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

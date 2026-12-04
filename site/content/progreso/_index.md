@@ -2,6 +2,7 @@
 title: "Progreso de la traducción"
 layout: "progreso"
 description: "Inventario de borradores muy preliminares de La Palabra Fiel, un proyecto de traducción bíblica en fase inicial."
+outputs: ["HTML", "RSS"]
 ---
 
 Cada libro muestra por separado cuántos capítulos ya tienen traducción,

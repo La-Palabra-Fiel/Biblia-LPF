@@ -160,6 +160,21 @@ class RenderTextoVersiculoTests(unittest.TestCase):
         self.assertIn("Capítulos traducidos", template)
         self.assertIn("Preparados en Team Desk", template)
 
+    def test_progress_page_publishes_compact_rss_summary(self) -> None:
+        site = Path(__file__).resolve().parents[1]
+        front_matter = (site / "content" / "progreso" / "_index.md").read_text(encoding="utf-8")
+        html_template = (site / "layouts" / "_default" / "progreso.html").read_text(encoding="utf-8")
+        rss_template = (site / "layouts" / "_default" / "progreso.rss.xml").read_text(encoding="utf-8")
+
+        self.assertIn('outputs: ["HTML", "RSS"]', front_matter)
+        self.assertIn('OutputFormats.Get "rss"', html_template)
+        self.assertIn("application/rss+xml", rss_template)
+        self.assertIn("$totales.capitulosTraducidos", rss_template)
+        self.assertIn("$totales.capitulosPreparados", rss_template)
+        self.assertIn("$totales.capitulosAprobados", rss_template)
+        self.assertIn(".canon | jsonify | sha256", rss_template)
+        self.assertIn('printf "%.0f de %.0f capítulos traducidos', rss_template)
+
 
 if __name__ == "__main__":
     unittest.main()

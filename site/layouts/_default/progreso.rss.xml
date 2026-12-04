@@ -15,7 +15,7 @@
     {{- with $d }}
     {{- $totales := .totales }}
     {{- $snapshot := .canon | jsonify | sha256 }}
-    {{- $summary := printf "%.0f de %.0f capítulos traducidos; %.0f preparados en Team Desk; %.0f aprobados; %.0f de %.0f revisiones de pares recibidas." $totales.capitulosTraducidos $totales.capitulos $totales.capitulosPreparados $totales.capitulosAprobados $totales.revisoresPares $totales.metaRevisoresPares }}
+    {{- $summary := printf "%.0f de %.0f capítulos traducidos; %.0f preparados en Team Desk; %.0f aprobados." $totales.capitulosTraducidos $totales.capitulos $totales.capitulosPreparados $totales.capitulosAprobados }}
     <item>
       <title>Resumen de progreso: {{ $totales.capitulosAprobados }} capítulos aprobados</title>
       <link>{{ $url }}</link>

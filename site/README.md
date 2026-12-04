@@ -94,7 +94,9 @@ site/
 La página de progreso también publica un resumen RSS en
 `/progreso/index.xml`. Cada cambio del inventario genera una nueva identidad de
 elemento a partir de los datos completos, aunque el contenido visible del feed
-se mantiene en una sola síntesis de los totales actuales.
+se mantiene en una sola síntesis de los capítulos traducidos, preparados y
+aprobados. Las firmas de revisión de pares siguen actualizándose en vivo solo
+en la página web.
 
 ## El lector
 

@@ -1,5 +1,8 @@
 {
   "schema": "lbf-source-packet-v1",
+  "sourcePolicy": "lbf-source-policy-v4",
+  "evidencePolicy": "canonical-ot-evidence-bundle-v1",
+  "evidenceStatus": "READY_FOR_MODEL",
   "book": "salmos",
   "label": "Salmos",
   "testament": "ot",
@@ -9,21 +12,29 @@
   "verse": 4,
   "oshbOsis": "Ps.73.4",
   "allowedSources": [
-    "OSHB/WLC",
-    "paleo-hebrew",
-    "AHRC-nonbinding"
+    "OSHB/WLC-surface",
+    "OSHB-lemma-morph",
+    "Strongs-id-only",
+    "OpenScriptures-HebrewLexicon@21c9add13bc727d3a951361778e97e3ff7afd1ce",
+    "MACULA-Hebrew-structure-only@47db250bd55d0d8577f2a94fba114ef16c35b23c",
+    "OSHB/WLC-corpus-usage"
   ],
   "forbiddenSources": [
     "memory",
     "theology",
     "RV1909",
     "BLE-gloss",
-    "other-versions"
+    "other-versions",
+    "unapproved-lexicons",
+    "web-or-retrieval",
+    "macula",
+    "AHRC/AHLB"
   ],
   "tokens": [
     {
       "sourceTokenId": "h19073004001",
       "oshbId": "19vyf",
+      "oshbRef": "Ps.73.4!1",
       "position": 1,
       "surface": "כִּ֤י",
       "paleo": "𐤊𐤉",
@@ -31,16 +42,13 @@
       "strongs": "H3588",
       "morph": "HC",
       "morphExpanded": "Hebrew; conjunction",
-      "ahrc": {
-        "concreteSense": "GIVEN THAT",
-        "definition": "Prone or disposed to according to what preceded. A reference to the previous or following context.",
-        "parentRoot": "כי",
-        "binding": "investigative-nonbinding"
-      }
+      "lexicalEvidenceId": "frf",
+      "corpusEvidenceId": "3588 a"
     },
     {
       "sourceTokenId": "h19073004002",
       "oshbId": "19joM",
+      "oshbRef": "Ps.73.4!2",
       "position": 2,
       "surface": "אֵ֖ין",
       "paleo": "𐤀𐤉𐤍",
@@ -48,27 +56,27 @@
       "strongs": "H369",
       "morph": "HTn",
       "morphExpanded": "Hebrew; negative",
-      "ahrc": {
-        "concreteSense": "WITHOUT",
-        "definition": "A lacking of something or the inability to do or have something. The search for a place of unknown origin. Alternate Translations: no; not; not with; nothing; where; or not (when following the word IF \")",
-        "parentRoot": "אי",
-        "binding": "investigative-nonbinding"
-      }
+      "lexicalEvidenceId": "apf",
+      "corpusEvidenceId": "369"
     },
     {
       "sourceTokenId": "h19073004003",
       "oshbId": "1916u",
+      "oshbRef": "Ps.73.4!3",
       "position": 3,
       "surface": "חַרְצֻבּ֥וֹת",
       "paleo": "𐤇𐤓𐤑𐤁𐤅𐤕",
       "lemma": "2784",
       "strongs": "H2784",
       "morph": "HNcfpa",
-      "morphExpanded": "Hebrew; noun common feminine plural absolute"
+      "morphExpanded": "Hebrew; noun common feminine plural absolute",
+      "lexicalEvidenceId": "ekj",
+      "corpusEvidenceId": "2784"
     },
     {
       "sourceTokenId": "h19073004004",
       "oshbId": "19Sac",
+      "oshbRef": "Ps.73.4!4",
       "position": 4,
       "surface": "לְמוֹתָ֗ם",
       "paleo": "𐤋𐤌𐤅𐤕𐤌",
@@ -76,16 +84,13 @@
       "strongs": "H4194",
       "morph": "HR/Ncmsc/Sp3mp",
       "morphExpanded": "Hebrew; preposition; noun common masculine singular construct; suffix 3rd masculine plural",
-      "ahrc": {
-        "concreteSense": "DEATH",
-        "definition": "A permanent cessation of all vital functions; the end of life.",
-        "parentRoot": "מו",
-        "binding": "investigative-nonbinding"
-      }
+      "lexicalEvidenceId": "gqr",
+      "corpusEvidenceId": "4194"
     },
     {
       "sourceTokenId": "h19073004005",
       "oshbId": "19UsZ",
+      "oshbRef": "Ps.73.4!5",
       "position": 5,
       "surface": "וּבָרִ֥יא",
       "paleo": "𐤅𐤁𐤓𐤉𐤀",
@@ -93,16 +98,13 @@
       "strongs": "H1277",
       "morph": "HC/Aamsa",
       "morphExpanded": "Hebrew; conjunction; adjective masculine singular absolute",
-      "ahrc": {
-        "concreteSense": "FED FAT",
-        "definition": "A member of the livestock that has been fed grains to fatten it for the slaughter.",
-        "parentRoot": "בר",
-        "binding": "investigative-nonbinding"
-      }
+      "lexicalEvidenceId": "byw",
+      "corpusEvidenceId": "1277"
     },
     {
       "sourceTokenId": "h19073004006",
       "oshbId": "195AU",
+      "oshbRef": "Ps.73.4!6",
       "position": 6,
       "surface": "אוּלָֽם",
       "paleo": "𐤀𐤅𐤋𐤌",
@@ -110,12 +112,719 @@
       "strongs": "H193",
       "morph": "HNcmsc/Sp3mp",
       "morphExpanded": "Hebrew; noun common masculine singular construct; suffix 3rd masculine plural",
-      "ahrc": {
-        "concreteSense": "STRENGTH",
-        "definition": null,
-        "parentRoot": "או",
-        "binding": "investigative-nonbinding"
-      }
+      "lexicalEvidenceId": "aia",
+      "corpusEvidenceId": "193 a"
     }
-  ]
+  ],
+  "lexicalEvidence": [
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "3588a",
+      "lexicalIndexId": "frf",
+      "headword": "כִּי",
+      "transliteration": "kî",
+      "partOfSpeech": "C",
+      "indexDefinition": "that",
+      "bdbEntryId": "k.bg.aa",
+      "possibleSenses": [
+        "that",
+        "for",
+        "when",
+        "if",
+        "though",
+        "Because",
+        "since"
+      ],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "369",
+      "lexicalIndexId": "apf",
+      "headword": "אַ֫יִן",
+      "transliteration": "ʾayin",
+      "partOfSpeech": "D",
+      "indexDefinition": "nothing",
+      "bdbEntryId": "a.cz.aa",
+      "possibleSenses": [
+        "nothing",
+        "nought",
+        "to nothing",
+        "as nothing",
+        "is not",
+        "are not",
+        "was not",
+        "were not",
+        "there is (was) not to",
+        "have",
+        "has",
+        "had",
+        "not",
+        "it is not to"
+      ],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "2784",
+      "lexicalIndexId": "ekj",
+      "headword": "חַרְצֻבָּה",
+      "transliteration": "ḥarṣubbâ",
+      "partOfSpeech": "N",
+      "indexDefinition": "bond",
+      "bdbEntryId": "h.ge.ab",
+      "possibleSenses": [
+        "bond",
+        "fetter",
+        "pang"
+      ],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "4194",
+      "lexicalIndexId": "gqr",
+      "headword": "מָ֫וֶת",
+      "transliteration": "māwet",
+      "partOfSpeech": "N",
+      "indexDefinition": "death",
+      "bdbEntryId": "m.be.ab",
+      "possibleSenses": [
+        "death",
+        "death by violence",
+        "state of death",
+        "place of death"
+      ],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "1277",
+      "lexicalIndexId": "byw",
+      "headword": "בָּרִיא",
+      "transliteration": "bārîʾ",
+      "partOfSpeech": "A",
+      "indexDefinition": "fat",
+      "bdbEntryId": "b.cx.ab",
+      "possibleSenses": [
+        "fat"
+      ],
+      "corpusReferences": [],
+      "authority": "secondary-possibilities-only"
+    },
+    {
+      "source": "OpenScriptures-HebrewLexicon",
+      "sourceCommit": "21c9add13bc727d3a951361778e97e3ff7afd1ce",
+      "license": "CC BY 4.0",
+      "attribution": "Open Scriptures Hebrew Bible Project",
+      "augmentedStrong": "193a",
+      "lexicalIndexId": "aia",
+      "headword": "אוּל",
+      "transliteration": "ʾûl",
+      "partOfSpeech": "N",
+      "indexDefinition": "body",
+      "bdbEntryId": "a.bx.ab",
+      "possibleSenses": [
+        "body",
+        "belly",
+        "their front",
+        "prominent part"
+      ],
+      "corpusReferences": [
+        "Ps.73.4"
+      ],
+      "authority": "secondary-possibilities-only"
+    }
+  ],
+  "syntax": {
+    "source": "MACULA-Hebrew-structure-only",
+    "sourceCommit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+    "license": "CC BY 4.0",
+    "attribution": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/",
+    "mapping": {
+      "matched": 6,
+      "total": 6,
+      "status": "exact"
+    },
+    "nodes": [
+      {
+        "nodeId": "m190730001",
+        "sourceTokenIds": [
+          "h19073004001",
+          "h19073004002",
+          "h19073004003",
+          "h19073004004",
+          "h19073004005",
+          "h19073004006"
+        ]
+      },
+      {
+        "nodeId": "m190730002",
+        "class": "cl",
+        "rule": "P-S-PP",
+        "sourceTokenIds": [
+          "h19073004002",
+          "h19073004003",
+          "h19073004004"
+        ]
+      },
+      {
+        "nodeId": "m190730003",
+        "class": "pp",
+        "rule": "PrepNp",
+        "role": "pp",
+        "head": "true",
+        "sourceTokenIds": [
+          "h19073004004"
+        ]
+      },
+      {
+        "nodeId": "m190730004",
+        "class": "np",
+        "rule": "NPofNP",
+        "head": "true",
+        "sourceTokenIds": [
+          "h19073004004"
+        ]
+      },
+      {
+        "nodeId": "m190730005",
+        "class": "cl",
+        "rule": "P-S",
+        "sourceTokenIds": [
+          "h19073004005",
+          "h19073004006"
+        ]
+      },
+      {
+        "nodeId": "m190730006",
+        "class": "np",
+        "rule": "NPofNP",
+        "role": "s",
+        "head": "true",
+        "sourceTokenIds": [
+          "h19073004006"
+        ]
+      }
+    ],
+    "tokenRoles": {
+      "h19073004002": [
+        "p"
+      ],
+      "h19073004003": [
+        "s"
+      ],
+      "h19073004005": [
+        "p"
+      ]
+    }
+  },
+  "originalLanguageContext": [
+    {
+      "reference": "Salmos 73:3",
+      "oshbOsis": "Ps.73.3",
+      "relation": "previous",
+      "tokens": [
+        {
+          "oshbId": "19VmE",
+          "oshbRef": "Ps.73.3!1",
+          "surface": "כִּֽי",
+          "lemma": "3588 a",
+          "morph": "HC"
+        },
+        {
+          "oshbId": "19UNE",
+          "oshbRef": "Ps.73.3!2",
+          "surface": "קִ֭נֵּאתִי",
+          "lemma": "7065",
+          "morph": "HVpp1cs"
+        },
+        {
+          "oshbId": "19uJA",
+          "oshbRef": "Ps.73.3!3",
+          "surface": "בַּֽהוֹלְלִ֑ים",
+          "lemma": "b/1984 c",
+          "morph": "HRd/Vqrmpa"
+        },
+        {
+          "oshbId": "1928S",
+          "oshbRef": "Ps.73.3!4",
+          "surface": "שְׁל֖וֹם",
+          "lemma": "7965",
+          "morph": "HNcmsc"
+        },
+        {
+          "oshbId": "19cLf",
+          "oshbRef": "Ps.73.3!5",
+          "surface": "רְשָׁעִ֣ים",
+          "lemma": "7563",
+          "morph": "HAampa"
+        },
+        {
+          "oshbId": "199FC",
+          "oshbRef": "Ps.73.3!6",
+          "surface": "אֶרְאֶֽה",
+          "lemma": "7200",
+          "morph": "HVqi1cs"
+        }
+      ]
+    },
+    {
+      "reference": "Salmos 73:4",
+      "oshbOsis": "Ps.73.4",
+      "relation": "current",
+      "tokens": [
+        {
+          "oshbId": "19vyf",
+          "oshbRef": "Ps.73.4!1",
+          "surface": "כִּ֤י",
+          "lemma": "3588 a",
+          "morph": "HC"
+        },
+        {
+          "oshbId": "19joM",
+          "oshbRef": "Ps.73.4!2",
+          "surface": "אֵ֖ין",
+          "lemma": "369",
+          "morph": "HTn"
+        },
+        {
+          "oshbId": "1916u",
+          "oshbRef": "Ps.73.4!3",
+          "surface": "חַרְצֻבּ֥וֹת",
+          "lemma": "2784",
+          "morph": "HNcfpa"
+        },
+        {
+          "oshbId": "19Sac",
+          "oshbRef": "Ps.73.4!4",
+          "surface": "לְמוֹתָ֗ם",
+          "lemma": "l/4194",
+          "morph": "HR/Ncmsc/Sp3mp"
+        },
+        {
+          "oshbId": "19UsZ",
+          "oshbRef": "Ps.73.4!5",
+          "surface": "וּבָרִ֥יא",
+          "lemma": "c/1277",
+          "morph": "HC/Aamsa"
+        },
+        {
+          "oshbId": "195AU",
+          "oshbRef": "Ps.73.4!6",
+          "surface": "אוּלָֽם",
+          "lemma": "193 a",
+          "morph": "HNcmsc/Sp3mp"
+        }
+      ]
+    },
+    {
+      "reference": "Salmos 73:5",
+      "oshbOsis": "Ps.73.5",
+      "relation": "next",
+      "tokens": [
+        {
+          "oshbId": "191ZY",
+          "oshbRef": "Ps.73.5!1",
+          "surface": "בַּעֲמַ֣ל",
+          "lemma": "b/5999",
+          "morph": "HR/Ncbsc"
+        },
+        {
+          "oshbId": "19e8V",
+          "oshbRef": "Ps.73.5!2",
+          "surface": "אֱנ֣וֹשׁ",
+          "lemma": "582",
+          "morph": "HNcmsa"
+        },
+        {
+          "oshbId": "19XGf",
+          "oshbRef": "Ps.73.5!3",
+          "surface": "אֵינֵ֑מוֹ",
+          "lemma": "369",
+          "morph": "HTn/Sp3mp"
+        },
+        {
+          "oshbId": "193kn",
+          "oshbRef": "Ps.73.5!4",
+          "surface": "וְעִם",
+          "lemma": "c/5973 a",
+          "morph": "HC/R"
+        },
+        {
+          "oshbId": "197pC",
+          "oshbRef": "Ps.73.5!5",
+          "surface": "אָ֝דָ֗ם",
+          "lemma": "120",
+          "morph": "HNcmsa"
+        },
+        {
+          "oshbId": "19CY7",
+          "oshbRef": "Ps.73.5!6",
+          "surface": "לֹ֣א",
+          "lemma": "3808",
+          "morph": "HTn"
+        },
+        {
+          "oshbId": "19opR",
+          "oshbRef": "Ps.73.5!7",
+          "surface": "יְנֻגָּֽעוּ",
+          "lemma": "5060",
+          "morph": "HVPi3mp"
+        }
+      ]
+    }
+  ],
+  "corpusEvidence": [
+    {
+      "corpusEvidenceId": "3588 a",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "3588 a",
+      "totalOccurrences": 4325,
+      "exactMorphOccurrences": 4215,
+      "samples": [
+        {
+          "reference": "Gen.31.5",
+          "surface": "כִּֽי",
+          "lemma": "3588 a",
+          "morph": "HC",
+          "syntaxRoles": [],
+          "clauseRule": "ClCl",
+          "oshbId": "013rf",
+          "originalContext": [
+            "פְּנֵ֣י",
+            "אֲבִיכֶ֔ן",
+            "כִּֽי",
+            "אֵינֶ֥נּוּ",
+            "אֵלַ֖י"
+          ]
+        },
+        {
+          "reference": "Gen.41.49",
+          "surface": "כִּי",
+          "lemma": "3588 a",
+          "morph": "HC",
+          "syntaxRoles": [],
+          "clauseRule": null,
+          "oshbId": "01Xu4",
+          "originalContext": [
+            "חָדַ֥ל",
+            "לִסְפֹּ֖ר",
+            "כִּי",
+            "אֵ֥ין",
+            "מִסְפָּֽר"
+          ]
+        },
+        {
+          "reference": "Gen.44.31",
+          "surface": "כִּי",
+          "lemma": "3588 a",
+          "morph": "HC",
+          "syntaxRoles": [],
+          "clauseRule": "V-PP",
+          "oshbId": "01ieY",
+          "originalContext": [
+            "וְהָיָ֗ה",
+            "כִּרְאוֹת֛וֹ",
+            "כִּי",
+            "אֵ֥ין",
+            "הַנַּ֖עַר"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HC"
+      ]
+    },
+    {
+      "corpusEvidenceId": "369",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "369",
+      "totalOccurrences": 788,
+      "exactMorphOccurrences": 382,
+      "samples": [
+        {
+          "reference": "Gen.31.5",
+          "surface": "אֵינֶ֥נּוּ",
+          "lemma": "369",
+          "morph": "HTn/Sp3ms",
+          "syntaxRoles": [
+            "p",
+            "s"
+          ],
+          "clauseRule": "ClCl",
+          "oshbId": "013Dh",
+          "originalContext": [
+            "אֲבִיכֶ֔ן",
+            "כִּֽי",
+            "אֵינֶ֥נּוּ",
+            "אֵלַ֖י",
+            "כִּתְמֹ֣ל"
+          ]
+        },
+        {
+          "reference": "Gen.41.49",
+          "surface": "אֵ֥ין",
+          "lemma": "369",
+          "morph": "HTn",
+          "syntaxRoles": [
+            "p"
+          ],
+          "clauseRule": "P-S",
+          "oshbId": "01jjn",
+          "originalContext": [
+            "לִסְפֹּ֖ר",
+            "כִּי",
+            "אֵ֥ין",
+            "מִסְפָּֽר"
+          ]
+        },
+        {
+          "reference": "Gen.44.31",
+          "surface": "אֵ֥ין",
+          "lemma": "369",
+          "morph": "HTn",
+          "syntaxRoles": [
+            "p"
+          ],
+          "clauseRule": "V-PP",
+          "oshbId": "01uKH",
+          "originalContext": [
+            "כִּרְאוֹת֛וֹ",
+            "כִּי",
+            "אֵ֥ין",
+            "הַנַּ֖עַר",
+            "וָמֵ֑ת"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HTn"
+      ]
+    },
+    {
+      "corpusEvidenceId": "2784",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "2784",
+      "totalOccurrences": 2,
+      "exactMorphOccurrences": 1,
+      "samples": [
+        {
+          "reference": "Ps.73.4",
+          "surface": "חַרְצֻבּ֥וֹת",
+          "lemma": "2784",
+          "morph": "HNcfpa",
+          "syntaxRoles": [
+            "s"
+          ],
+          "clauseRule": "P-S-PP",
+          "oshbId": "1916u",
+          "originalContext": [
+            "כִּ֤י",
+            "אֵ֖ין",
+            "חַרְצֻבּ֥וֹת",
+            "לְמוֹתָ֗ם",
+            "וּבָרִ֥יא"
+          ]
+        },
+        {
+          "reference": "Isa.58.6",
+          "surface": "חַרְצֻבּ֣וֹת",
+          "lemma": "2784",
+          "morph": "HNcfpc",
+          "syntaxRoles": [],
+          "clauseRule": "PtclCL",
+          "oshbId": "23y9u",
+          "originalContext": [
+            "אֶבְחָרֵהוּ֒",
+            "פַּתֵּ֨חַ֙",
+            "חַרְצֻבּ֣וֹת",
+            "רֶ֔שַׁע",
+            "הַתֵּ֖ר"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HNcfpa"
+      ]
+    },
+    {
+      "corpusEvidenceId": "4194",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "4194",
+      "totalOccurrences": 157,
+      "exactMorphOccurrences": 4,
+      "samples": [
+        {
+          "reference": "Lev.11.31",
+          "surface": "בְּמֹתָ֖ם",
+          "lemma": "b/4194",
+          "morph": "HR/Ncmsc/Sp3mp",
+          "syntaxRoles": [],
+          "clauseRule": "S-V-PP",
+          "oshbId": "03hE9",
+          "originalContext": [
+            "הַנֹּגֵ֧עַ",
+            "בָּהֶ֛ם",
+            "בְּמֹתָ֖ם",
+            "יִטְמָ֥א",
+            "עַד"
+          ]
+        },
+        {
+          "reference": "Num.6.7",
+          "surface": "בְּמֹתָ֑ם",
+          "lemma": "b/4194",
+          "morph": "HR/Ncmsc/Sp3mp",
+          "syntaxRoles": [
+            "s",
+            "v"
+          ],
+          "clauseRule": "ClCl2",
+          "oshbId": "04AES",
+          "originalContext": [
+            "יִטַּמָּ֥א",
+            "לָהֶ֖ם",
+            "בְּמֹתָ֑ם",
+            "כִּ֛י",
+            "נֵ֥זֶר"
+          ]
+        },
+        {
+          "reference": "Ps.73.4",
+          "surface": "לְמוֹתָ֗ם",
+          "lemma": "l/4194",
+          "morph": "HR/Ncmsc/Sp3mp",
+          "syntaxRoles": [],
+          "clauseRule": "P-S-PP",
+          "oshbId": "19Sac",
+          "originalContext": [
+            "אֵ֖ין",
+            "חַרְצֻבּ֥וֹת",
+            "לְמוֹתָ֗ם",
+            "וּבָרִ֥יא",
+            "אוּלָֽם"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HR/Ncmsc/Sp3mp"
+      ]
+    },
+    {
+      "corpusEvidenceId": "1277",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "1277",
+      "totalOccurrences": 13,
+      "exactMorphOccurrences": 1,
+      "samples": [
+        {
+          "reference": "Ps.73.4",
+          "surface": "וּבָרִ֥יא",
+          "lemma": "c/1277",
+          "morph": "HC/Aamsa",
+          "syntaxRoles": [
+            "p"
+          ],
+          "clauseRule": "P-S",
+          "oshbId": "19UsZ",
+          "originalContext": [
+            "חַרְצֻבּ֥וֹת",
+            "לְמוֹתָ֗ם",
+            "וּבָרִ֥יא",
+            "אוּלָֽם"
+          ]
+        },
+        {
+          "reference": "Gen.41.2",
+          "surface": "וּבְרִיאֹ֣ת",
+          "lemma": "c/1277",
+          "morph": "HC/Aafpc",
+          "syntaxRoles": [],
+          "clauseRule": "ClCl2",
+          "oshbId": "01tzm",
+          "originalContext": [
+            "יְפ֥וֹת",
+            "מַרְאֶ֖ה",
+            "וּבְרִיאֹ֣ת",
+            "בָּשָׂ֑ר",
+            "וַתִּרְעֶ֖ינָה"
+          ]
+        },
+        {
+          "reference": "Zech.11.16",
+          "surface": "הַבְּרִיאָה֙",
+          "lemma": "d/1277",
+          "morph": "HTd/Aafsa",
+          "syntaxRoles": [],
+          "clauseRule": "CLaCL",
+          "oshbId": "38Nnf",
+          "originalContext": [
+            "יְכַלְכֵּ֔ל",
+            "וּבְשַׂ֤ר",
+            "הַבְּרִיאָה֙",
+            "יֹאכַ֔ל",
+            "וּפַרְסֵיהֶ֖ן"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HC/Aamsa"
+      ]
+    },
+    {
+      "corpusEvidenceId": "193 a",
+      "source": "OSHB/WLC-corpus",
+      "selection": "exact-neighbor-collocation-then-morph-then-lemma-spread",
+      "lemma": "193 a",
+      "totalOccurrences": 1,
+      "exactMorphOccurrences": 1,
+      "samples": [
+        {
+          "reference": "Ps.73.4",
+          "surface": "אוּלָֽם",
+          "lemma": "193 a",
+          "morph": "HNcmsc/Sp3mp",
+          "syntaxRoles": [],
+          "clauseRule": "P-S",
+          "oshbId": "195AU",
+          "originalContext": [
+            "לְמוֹתָ֗ם",
+            "וּבָרִ֥יא",
+            "אוּלָֽם"
+          ]
+        }
+      ],
+      "targetMorphs": [
+        "HNcmsc/Sp3mp"
+      ]
+    }
+  ],
+  "editorialLexicalPolicyVersion": "2026-11-13",
+  "editorialLexicalPolicy": [],
+  "editorialLexicalPolicyReview": []
 }

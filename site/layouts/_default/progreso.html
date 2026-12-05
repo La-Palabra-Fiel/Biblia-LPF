@@ -4,6 +4,9 @@
   <p class="subtitulo-pagina">Fase inicial · inventario de borradores</p>
   <h1>{{ .Title }}</h1>
   <div class="prosa">{{ .Content }}</div>
+  {{ with .OutputFormats.Get "rss" }}
+  <p class="enlace-rss"><a href="{{ .RelPermalink }}">Suscribirse al resumen de progreso por RSS</a></p>
+  {{ end }}
 
   {{ with $d }}
   <ul class="cifras">

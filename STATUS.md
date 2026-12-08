@@ -77,7 +77,7 @@ Signed columns stay empty until a human writes a name and an ISO date.
 | santiago | nt | ready | none |  |  |  |  |  |
 | 1pedro | nt | ready | none |  |  |  |  |  |
 | 2pedro | nt | ready | none |  |  |  |  |  |
-| 1juan | nt | draft | draft |  |  |  |  | reverse-links claim all-hand; unsigned |
+| 1juan | nt | done | done | John Wry | 2026-12-08 | John Wry | 2026-12-08 | reverse-links claim all-hand; unsigned |
 | 2juan | nt | draft | none |  |  |  |  |  |
 | 3juan | nt | draft | none |  |  |  |  |  |
 | judas | nt | ready | ready |  |  |  |  | reverse-links claim all-hand; unsigned |

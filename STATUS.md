@@ -78,7 +78,7 @@ Signed columns stay empty until a human writes a name and an ISO date.
 | 1pedro | nt | ready | none |  |  |  |  |  |
 | 2pedro | nt | ready | none |  |  |  |  |  |
 | 1juan | nt | done | done | John Wry | 2026-12-08 | John Wry | 2026-12-08 | reverse-links claim all-hand; unsigned |
-| 2juan | nt | draft | none |  |  |  |  |  |
+| 2juan | nt | done | done | John Wry | 2026-12-08 | John Wry | 2026-12-08 |  |
 | 3juan | nt | draft | none |  |  |  |  |  |
 | judas | nt | ready | ready |  |  |  |  | reverse-links claim all-hand; unsigned |
 | apocalipsis | nt | draft | draft |  |  |  |  | reclasificado como borrador por decisión humana 2026-11-09; revisión TR posterior no comprobada y el trabajo anterior no constituye aprobación final |

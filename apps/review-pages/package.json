@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "python3 build.py",
-    "check": "node --test test/*.test.js",
+    "check": "python3 -m unittest discover -s test -p 'test_*.py' && node --test test/*.test.js",
     "types": "wrangler types worker-configuration.d.ts"
   },
   "devDependencies": {

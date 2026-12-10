@@ -45,6 +45,11 @@ def readable_chapters(text: str) -> list[dict]:
             chapters.append(current)
             continue
         verse_match = HEADING.match(line.strip())
+        if verse_match and current is None:
+            # A one-chapter letter may begin directly with ``### 1:1``.
+            # Its verse reference still supplies an unambiguous chapter.
+            current = {"chapter": int(verse_match.group(1)), "verses": []}
+            chapters.append(current)
         if verse_match and current is not None:
             current["verses"].append({"verse": int(verse_match.group(2)), "text": ""})
             continue

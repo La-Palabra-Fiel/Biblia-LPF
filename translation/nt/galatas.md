@@ -66,7 +66,7 @@ Y cuando le agradó al que me apartó desde el vientre de mi madre y me llamó p
 
 ### 1:16
 
-revelar a su Hijo en mí para que yo lo anunciara entre los gentiles, de inmediato no consulté con carne y sangre,
+revelar a Su Hijo en mí, para que Lo anunciara como buena noticia entre los gentiles, de inmediato, no consulté con carne y sangre;
 
 ### 1:17
 

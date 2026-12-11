@@ -89,7 +89,7 @@ Porque la visión *es* aún para el tiempo señalado; y jadea hacia el fin, y no
 
 ### 2:4
 
-Mira: su alma está hinchada; no es recta en él. Y el justo vivirá por su firmeza.
+Mira: su alma está hinchada; no es recta en él. Pero el justo vivirá por su fe firme.
 
 ### 2:5
 
@@ -227,7 +227,7 @@ Aunque la higuera no brote y no haya fruto en las vides, falle la obra del olivo
 
 ### 3:18
 
-Pero yo he de exultar en Yahvé; he de alegrarme en el Dios de mi salvación.
+Pero yo me alegraré en Yahvé; me llenaré de gozo en el Dios de mi salvación.
 
 ### 3:19
 

@@ -335,6 +335,7 @@ def publish(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("book")
+    parser.add_argument("--macula-advisory-scope", help="Publish the separate, authorized structural-only pilot package (2:1-2)")
     parser.add_argument(
         "--package",
         type=Path,
@@ -367,6 +368,28 @@ def main() -> int:
     args = parser.parse_args()
 
     book = args.book
+    if args.macula_advisory_scope:
+        from macula_advisory_export import publish_package
+        if args.cleanup_mispublished_source_id or args.push:
+            parser.error("The pilot advisory mode prepares a local branch only; no alias cleanup or automatic push.")
+        row = parse_status_row(book)
+        problem = committed_source_problem(book, row) or committed_reader_bridge_problem(row)
+        if problem:
+            raise SystemExit(problem)
+        if row["translation"] != "done" or row["alignment"] != "done" or not row["translation_by"] or not row["alignment_by"]:
+            raise SystemExit("Advisory publication requires the signed, finished LPF book.")
+        status_gate(book)
+        repo = resolve_data_repo(args.data_repo)
+        branch = args.branch or f"lpf-{book}-macula-2-1-2-{git_head()[:12]}"
+        try:
+            sha = publish_package(ROOT, repo, args.package, book,
+                args.macula_advisory_scope, remote=args.remote, base=args.base,
+                branch=branch, fetch=not args.no_fetch)
+        except (ValueError, OSError) as error:
+            raise SystemExit(str(error))
+        print(f"Publisher branch prepared (local only): {branch}\ncommit {sha}\nrepo {repo}")
+        print("The scoped advisory is not published until its branch reaches cgv-data/main.")
+        return 0
     row = parse_status_row(book)
     text_path, align_path, meta = read_package(args.package, book)
     problem = committed_source_problem(book, row)

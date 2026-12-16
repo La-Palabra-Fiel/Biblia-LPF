@@ -119,8 +119,9 @@ must be `done`; chapters and unfinished books never enter `cgv-data`.
 | Consumer text | `bibles/LBF/{consumerBookId}.lbf.md` |
 | Consumer alignment | `bibles/LBF/alignments/{consumerBookId}.alignment.json` |
 
-Those two historical technical paths are the entire published surface for a
-book. Source identifiers that differ from an established consumer identifier
+Those two historical technical paths are the normal published surface for a
+book. The separately authorized structural-advisory pilot below is the only
+exception. Source identifiers that differ from an established consumer identifier
 are declared in `tools/consumer_books.json`; the exporter, publisher, and
 Translator use the same mapping. The exported metadata retains the source
 identifier and source paths while `bookId`, package filenames, and destination
@@ -182,6 +183,43 @@ destination.
 
 This repository never imports LBF text or alignment back from `cgv-data`.
 It never publishes by copying into a checked-out `cgv-data` working tree.
+
+### Scoped MACULA advisory pilot
+
+Explicit authorization dated 2026-12-16 extends the canonical publisher for
+`1juan 2:1-2` only. Source: `La-Palabra-Fiel/Biblia-LPF`; destination:
+`Cultivados-en-Gracia-y-Verdad/cgv-data`. This phase publishes separate
+comparative structural evidence, without changing the already approved
+Spanish, reverse links, approval ledger, or Reader token spine.
+
+The same two entry points remain mandatory:
+
+```text
+tools/export.py 1juan --macula-advisory-scope 2:1-2 --data-repo <cgv-data> --out <package>
+tools/publish.py 1juan --macula-advisory-scope 2:1-2 --data-repo <cgv-data> --package <package>
+```
+
+This mode writes exactly these two destination paths in its publisher commit:
+
+- `advisories/macula/1juan.macula-advisory.json`
+- `advisories/macula/1juan.macula-advisory.manifest.json`
+
+Reading published inputs to validate and hash them is permitted in this mode;
+it never imports those inputs into canonical translation or alignment.
+Validation binds pinned MACULA revision/license/file hashes, the committed
+structural projection and decision ledgers, exact TR-to-Reader correspondence,
+complete terminal accounting, and published text/alignment/token checksums.
+The selected structure must reproduce in memory from its pinned inputs.
+All source inputs and generator files must be committed; no refusal bypass is
+permitted. Publication verifies that the three protected distribution inputs
+remain byte-for-byte unchanged and prepares a local branch without pushing.
+
+Only structural fields permitted by `SOURCE_POLICY.md` are projected. Greek
+word order remains TR1894-authoritative; morphology remains Robinson-authoritative.
+Tree child order is explicitly distinct from Scripture order. Evidence is not
+a human-approved interpretation or observation. The package declares its
+two-verse scope; it makes no whole-book or future-book completeness claim.
+Consumer schema tests and independent review are required before delivery.
 
 ## LPF website
 

@@ -40,6 +40,13 @@ The publisher is two scripts and nothing else:
 `lbf-<book>-<date>` branch in `cgv-data`. Never `git add` LBF text or
 alignment into `cgv-data` by hand. Never `cp` into `bibles/LBF/`.
 
+The explicit 2026-12-16 exception in `DATA_CONTRACT.md` permits those same
+entry points to export and publish a separate structural advisory for
+`1juan 2:1-2`. Its exact source, destination, phase and validations are defined
+there. Read-only checks of published text/alignment/token hashes are allowed
+for that mode; canonical Spanish, alignment, status and token spine stay intact.
+No other book or scope is authorized by that pilot exception.
+
 Source IDs that differ from established consumer IDs are declared only in
 `tools/consumer_books.json`. Export, publish, and Translator must use that
 shared mapping; never rename a generated package or a `cgv-data` artifact by

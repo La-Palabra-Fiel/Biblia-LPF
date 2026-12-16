@@ -346,6 +346,8 @@ def build_alignment(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("book")
+    parser.add_argument("--macula-advisory-scope", help="Separate structural-only pilot export; authorized scope: 2:1-2")
+    parser.add_argument("--data-repo", type=Path, help="Read-only cgv-data checkout to bind the advisory to its published inputs")
     parser.add_argument(
         "--out",
         type=Path,
@@ -384,6 +386,23 @@ def main() -> int:
     check = subprocess.run([sys.executable, str(ROOT / "tools" / "status.py"), book], cwd=ROOT)
     if check.returncode != 0:
         return check.returncode
+
+    if args.macula_advisory_scope:
+        from macula_advisory_export import export_package
+        if args.data_repo is None:
+            parser.error("--macula-advisory-scope requires --data-repo")
+        try:
+            paths = export_package(ROOT, args.data_repo.resolve(), book,
+                                   args.macula_advisory_scope, args.out)
+        except (ValueError, OSError) as error:
+            print(str(error), file=sys.stderr)
+            return 2
+        for path in paths:
+            print(path)
+        print("Scoped advisory only; existing LPF text, alignment and token spine are unchanged.")
+        return 0
+    if args.data_repo is not None:
+        parser.error("--data-repo is only used by --macula-advisory-scope")
 
     verses = parse_verses(t_path)
     commit = git_head()

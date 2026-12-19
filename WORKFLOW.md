@@ -173,9 +173,19 @@ En el NT deben conservarse distintas estas familias:
 - `μεταμέλομαι` expresa una preocupación o pesar posterior, que según el
   contexto puede acompañar una reconsideración. La redacción parte de
   **sentir pesar** o **lamentar** cuando el pesar es el foco; **cambiar de
-  parecer** exige que la construcción y el resultado lo sostengan. No se
+  parecer** exige que la construcción y el resultado lo sostengan;
+  **retractarse** se reserva para una declaración, promesa o juramento cuya
+  revocación esté en primer plano. No se
   confunde automáticamente con la familia `μετανοέω` / `μετάνοια` y tampoco
   se traduce con una forma española prohibida de la familia **arrepent-**.
+
+En `HEB.7.21`, la cita de `PSA.110.4` une `οὐ μεταμεληθήσεται` con el
+juramento de Yahvé y con el sacerdocio «para siempre». La adjudicación para la
+revisión futura de ese versículo es **no se retractará**. Esta redacción
+expresa que el juramento no será revocado; no convierte `μεταμέλομαι` en
+sinónimo de `μετανοέω` / `μετάνοια` ni afirma que el foco sea un pesar
+emocional. La adjudicación no modifica automáticamente el texto existente ni
+autoriza una sustitución masiva en otras apariciones del lema.
 
 En el AT tampoco se impone una sola palabra española:
 
